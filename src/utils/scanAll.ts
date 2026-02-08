@@ -9,7 +9,11 @@ interface CommandResult {
 }
 
 export async function scanAllDependencies() {
-  const setState = useDepStore.getState().setState;
+  const { setState, setScanProgress, addToast } = useDepStore.getState();
+  const total = dependencies.length;
+  let scanned = 0;
+
+  setScanProgress({ scanned: 0, total });
 
   for (const dep of dependencies) {
     setState(dep.id, { status: "checking", error: null });
@@ -31,7 +35,19 @@ export async function scanAllDependencies() {
         }
       } catch {
         setState(dep.id, { status: "not_installed", version: null });
+      } finally {
+        scanned++;
+        setScanProgress({ scanned, total });
       }
     })
   );
+
+  setScanProgress(null);
+
+  const states = useDepStore.getState().states;
+  const installed = Object.values(states).filter((s) => s.status === "installed").length;
+  addToast({
+    type: "success",
+    message: `Scan complete — ${installed}/${total} dependencies found`,
+  });
 }

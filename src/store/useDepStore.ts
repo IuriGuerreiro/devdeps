@@ -1,6 +1,17 @@
 import { create } from "zustand";
 import type { DependencyState, DependencyStatus, Platform } from "../types/dependency";
 
+export interface Toast {
+  id: string;
+  type: "success" | "error" | "info";
+  message: string;
+}
+
+interface ScanProgress {
+  scanned: number;
+  total: number;
+}
+
 interface DepStore {
   platform: Platform;
   setPlatform: (p: Platform) => void;
@@ -23,11 +34,18 @@ interface DepStore {
   selectedInstallMethods: Record<string, number>;
   setSelectedInstallMethod: (depId: string, index: number) => void;
 
-  modalDepId: string | null;
-  setModalDepId: (id: string | null) => void;
+  selectedDepId: string | null;
+  setSelectedDepId: (id: string | null) => void;
 
   hasScanned: boolean;
   setHasScanned: (v: boolean) => void;
+
+  scanProgress: ScanProgress | null;
+  setScanProgress: (p: ScanProgress | null) => void;
+
+  toasts: Toast[];
+  addToast: (toast: Omit<Toast, "id">) => void;
+  removeToast: (id: string) => void;
 }
 
 const defaultState: DependencyState = {
@@ -35,6 +53,8 @@ const defaultState: DependencyState = {
   version: null,
   error: null,
 };
+
+let toastCounter = 0;
 
 export const useDepStore = create<DepStore>((set) => ({
   platform: "windows",
@@ -88,9 +108,23 @@ export const useDepStore = create<DepStore>((set) => ({
       selectedInstallMethods: { ...s.selectedInstallMethods, [depId]: index },
     })),
 
-  modalDepId: null,
-  setModalDepId: (modalDepId) => set({ modalDepId }),
+  selectedDepId: null,
+  setSelectedDepId: (selectedDepId) => set({ selectedDepId }),
 
   hasScanned: false,
   setHasScanned: (hasScanned) => set({ hasScanned }),
+
+  scanProgress: null,
+  setScanProgress: (scanProgress) => set({ scanProgress }),
+
+  toasts: [],
+  addToast: (toast) => {
+    const id = `toast-${++toastCounter}`;
+    set((s) => ({ toasts: [...s.toasts, { ...toast, id }] }));
+    setTimeout(() => {
+      set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
+    }, 4000);
+  },
+  removeToast: (id) =>
+    set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 }));

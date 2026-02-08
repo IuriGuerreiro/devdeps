@@ -1,44 +1,55 @@
-import { RefreshCw, Loader2 } from "lucide-react";
 import { useDepStore } from "../store/useDepStore";
-import { dependencies } from "../registry/dependencies";
-import { scanAllDependencies } from "../utils/scanAll";
 
 export function StatusBar() {
+  const scanProgress = useDepStore((s) => s.scanProgress);
   const platform = useDepStore((s) => s.platform);
-  const states = useDepStore((s) => s.states);
 
-  const total = dependencies.length;
-  const installed = Object.values(states).filter((s) => s.status === "installed").length;
-  const checking = Object.values(states).filter(
-    (s) => s.status === "checking" || s.status === "installing"
-  ).length;
+  const isScanning = scanProgress !== null;
+  const pct = isScanning ? (scanProgress.scanned / scanProgress.total) * 100 : 0;
 
   return (
-    <footer className="flex items-center justify-between border-t border-border-subtle px-6 py-3">
-      <div className="flex items-center gap-4 text-xs text-text-muted">
-        <span>Platform: <span className="font-medium text-text-secondary">{platform}</span></span>
-        <span>
-          {installed}/{total} installed
-        </span>
-      </div>
-
-      <button
-        onClick={scanAllDependencies}
-        disabled={checking > 0}
-        className="flex items-center gap-2 rounded-lg bg-surface-overlay px-3 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:text-text-primary disabled:opacity-50"
-      >
-        {checking > 0 ? (
-          <>
-            <Loader2 size={12} className="animate-spin" />
-            Scanning ({checking} left)...
-          </>
-        ) : (
-          <>
-            <RefreshCw size={12} />
-            Scan All
-          </>
-        )}
-      </button>
+    <footer className="col-span-full flex h-8 items-center gap-5 border-t border-border px-5 text-[10px] text-text-4">
+      {isScanning ? (
+        <div className="flex flex-1 items-center gap-3">
+          <span className="tabular-nums text-text-3">
+            Scanning {scanProgress.scanned}/{scanProgress.total}
+          </span>
+          <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-2">
+            <div
+              className="h-full rounded-full bg-violet transition-all duration-200"
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+        </div>
+      ) : (
+        <>
+          <span>
+            <kbd className="mr-0.5 rounded border border-border px-1 py-px font-mono text-[9px]">
+              /
+            </kbd>{" "}
+            search
+          </span>
+          <span>
+            <kbd className="mr-0.5 rounded border border-border px-1 py-px font-mono text-[9px]">
+              ↑↓
+            </kbd>{" "}
+            navigate
+          </span>
+          <span>
+            <kbd className="mr-0.5 rounded border border-border px-1 py-px font-mono text-[9px]">
+              enter
+            </kbd>{" "}
+            select
+          </span>
+          <span>
+            <kbd className="mr-0.5 rounded border border-border px-1 py-px font-mono text-[9px]">
+              ctrl+shift+s
+            </kbd>{" "}
+            scan
+          </span>
+          <span className="ml-auto">{platform}</span>
+        </>
+      )}
     </footer>
   );
 }
