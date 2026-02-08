@@ -29,6 +29,12 @@ export interface InstallCommand {
   label: string;
 }
 
+export interface VersionVariant {
+  id: string;
+  label: string;
+  install: Partial<Record<Platform, InstallCommand[]>>;
+}
+
 export interface Dependency {
   id: string;
   name: string;
@@ -42,6 +48,8 @@ export interface Dependency {
   };
   versionParse?: (output: string) => string | null;
   install: Partial<Record<Platform, InstallCommand[]>>;
+  variants?: VersionVariant[];
+  defaultVariant?: string;
 }
 
 export interface DependencyState {

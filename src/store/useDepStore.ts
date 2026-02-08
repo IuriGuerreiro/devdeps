@@ -16,6 +16,18 @@ interface DepStore {
 
   activeCategory: string | null;
   setActiveCategory: (c: string | null) => void;
+
+  selectedVariants: Record<string, string>;
+  setSelectedVariant: (depId: string, variantId: string) => void;
+
+  selectedInstallMethods: Record<string, number>;
+  setSelectedInstallMethod: (depId: string, index: number) => void;
+
+  modalDepId: string | null;
+  setModalDepId: (id: string | null) => void;
+
+  hasScanned: boolean;
+  setHasScanned: (v: boolean) => void;
 }
 
 const defaultState: DependencyState = {
@@ -63,4 +75,22 @@ export const useDepStore = create<DepStore>((set) => ({
 
   activeCategory: null,
   setActiveCategory: (activeCategory) => set({ activeCategory }),
+
+  selectedVariants: {},
+  setSelectedVariant: (depId, variantId) =>
+    set((s) => ({
+      selectedVariants: { ...s.selectedVariants, [depId]: variantId },
+    })),
+
+  selectedInstallMethods: {},
+  setSelectedInstallMethod: (depId, index) =>
+    set((s) => ({
+      selectedInstallMethods: { ...s.selectedInstallMethods, [depId]: index },
+    })),
+
+  modalDepId: null,
+  setModalDepId: (modalDepId) => set({ modalDepId }),
+
+  hasScanned: false,
+  setHasScanned: (hasScanned) => set({ hasScanned }),
 }));

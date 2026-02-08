@@ -1,0 +1,37 @@
+import { invoke } from "@tauri-apps/api/core";
+import { dependencies } from "../registry/dependencies";
+import { useDepStore } from "../store/useDepStore";
+
+interface CommandResult {
+  stdout: string;
+  stderr: string;
+  success: boolean;
+}
+
+export async function scanAllDependencies() {
+  const setState = useDepStore.getState().setState;
+
+  for (const dep of dependencies) {
+    setState(dep.id, { status: "checking", error: null });
+  }
+
+  await Promise.allSettled(
+    dependencies.map(async (dep) => {
+      try {
+        const result = await invoke<CommandResult>("run_command", {
+          program: dep.detect.program,
+          args: dep.detect.args,
+        });
+        if (result.success) {
+          const output = result.stdout || result.stderr;
+          const version = dep.versionParse ? dep.versionParse(output) : output;
+          setState(dep.id, { status: "installed", version: version ?? output });
+        } else {
+          setState(dep.id, { status: "not_installed", version: null });
+        }
+      } catch {
+        setState(dep.id, { status: "not_installed", version: null });
+      }
+    })
+  );
+}
