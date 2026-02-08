@@ -9,6 +9,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { useDepStore } from "../store/useDepStore";
+import { resolveInstallCommands } from "../utils/resolveInstall";
 import type { Dependency } from "../types/dependency";
 
 interface Props {
@@ -25,7 +26,14 @@ export function DependencyCard({ dep }: Props) {
   const state = useDepStore((s) => s.states[dep.id]);
   const setState = useDepStore((s) => s.setState);
   const platform = useDepStore((s) => s.platform);
+  const setModalDepId = useDepStore((s) => s.setModalDepId);
+  const selectedVariant = useDepStore((s) => s.selectedVariants[dep.id]);
+  const selectedMethodIndex = useDepStore((s) => s.selectedInstallMethods[dep.id] ?? 0);
   const status = state?.status ?? "unknown";
+
+  const variantId = selectedVariant ?? dep.defaultVariant ?? dep.variants?.[0]?.id;
+  const commands = resolveInstallCommands(dep, platform, variantId);
+  const hasInstaller = commands.length > 0;
 
   const checkInstalled = async () => {
     setState(dep.id, { status: "checking", error: null });
@@ -46,11 +54,11 @@ export function DependencyCard({ dep }: Props) {
     }
   };
 
-  const installDep = async () => {
-    const commands = dep.install[platform];
-    if (!commands || commands.length === 0) return;
+  const installDep = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!hasInstaller) return;
 
-    const cmd = commands[0];
+    const cmd = commands[selectedMethodIndex] ?? commands[0];
     setState(dep.id, { status: "installing", error: null });
     try {
       const result = await invoke<CommandResult>("run_install_command", {
@@ -73,11 +81,22 @@ export function DependencyCard({ dep }: Props) {
     }
   };
 
-  const platformCommands = dep.install[platform];
-  const hasInstaller = platformCommands && platformCommands.length > 0;
+  const handleCardClick = () => {
+    setModalDepId(dep.id);
+  };
+
+  const handleCheckClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    checkInstalled();
+  };
+
+  const cmdLabel = commands[selectedMethodIndex]?.label ?? commands[0]?.label ?? "";
 
   return (
-    <div className="group flex flex-col rounded-xl border border-border-subtle bg-surface-raised p-4 transition-colors hover:border-border-default">
+    <div
+      onClick={handleCardClick}
+      className="group flex cursor-pointer flex-col rounded-xl border border-border-subtle bg-surface-raised p-4 transition-colors hover:border-border-default"
+    >
       {/* Top row: icon + name + status badge */}
       <div className="mb-3 flex items-start justify-between">
         <div className="flex items-center gap-3">
@@ -109,7 +128,7 @@ export function DependencyCard({ dep }: Props) {
       <div className="flex items-center gap-2">
         {status === "unknown" && (
           <button
-            onClick={checkInstalled}
+            onClick={handleCheckClick}
             className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-surface-overlay px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
           >
             <RefreshCw size={14} />
@@ -126,7 +145,7 @@ export function DependencyCard({ dep }: Props) {
 
         {status === "installed" && (
           <button
-            onClick={checkInstalled}
+            onClick={handleCheckClick}
             className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-success/10 px-3 py-2 text-sm font-medium text-success transition-colors hover:bg-success/20"
           >
             <CheckCircle size={14} />
@@ -140,7 +159,7 @@ export function DependencyCard({ dep }: Props) {
             className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
           >
             <Download size={14} />
-            Install ({platformCommands[0].label})
+            Install ({cmdLabel})
           </button>
         )}
 
@@ -171,6 +190,7 @@ export function DependencyCard({ dep }: Props) {
           href={dep.website}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-overlay hover:text-text-secondary"
           title="Visit website"
         >
