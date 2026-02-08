@@ -16,17 +16,108 @@ export const dependencies: Dependency[] = [
     website: "https://python.org",
     detect: { program: "python", args: ["--version"] },
     versionParse: semverParse,
+    defaultVariant: "3.12",
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Python.Python.3.12"], label: "winget" },
+        { program: "choco", args: ["install", "python", "--version=3.12", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "python@3.12"], label: "Homebrew" },
       ],
       linux: [
         { program: "sudo", args: ["apt", "install", "-y", "python3"], label: "apt" },
+        { program: "sudo", args: ["dnf", "install", "-y", "python3"], label: "dnf" },
+        { program: "sudo", args: ["pacman", "-S", "--noconfirm", "python"], label: "pacman" },
       ],
     },
+    variants: [
+      {
+        id: "3.9",
+        label: "3.9",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "Python.Python.3.9"], label: "winget" },
+            { program: "choco", args: ["install", "python", "--version=3.9", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "python@3.9"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "python3.9"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "python3.9"], label: "dnf" },
+          ],
+        },
+      },
+      {
+        id: "3.10",
+        label: "3.10",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "Python.Python.3.10"], label: "winget" },
+            { program: "choco", args: ["install", "python", "--version=3.10", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "python@3.10"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "python3.10"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "python3.10"], label: "dnf" },
+          ],
+        },
+      },
+      {
+        id: "3.11",
+        label: "3.11",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "Python.Python.3.11"], label: "winget" },
+            { program: "choco", args: ["install", "python", "--version=3.11", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "python@3.11"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "python3.11"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "python3.11"], label: "dnf" },
+          ],
+        },
+      },
+      {
+        id: "3.12",
+        label: "3.12",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "Python.Python.3.12"], label: "winget" },
+            { program: "choco", args: ["install", "python", "--version=3.12", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "python@3.12"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "python3.12"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "python3.12"], label: "dnf" },
+          ],
+        },
+      },
+      {
+        id: "3.13",
+        label: "3.13",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "Python.Python.3.13"], label: "winget" },
+            { program: "choco", args: ["install", "python", "--version=3.13", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "python@3.13"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "python3.13"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "python3.13"], label: "dnf" },
+          ],
+        },
+      },
+    ],
   },
   {
     id: "nodejs",
@@ -37,17 +128,71 @@ export const dependencies: Dependency[] = [
     website: "https://nodejs.org",
     detect: { program: "node", args: ["--version"] },
     versionParse: (o) => semverParse(o.replace("v", "")),
+    defaultVariant: "20",
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "OpenJS.NodeJS.LTS"], label: "winget" },
+        { program: "choco", args: ["install", "nodejs-lts", "-y"], label: "Chocolatey" },
       ],
       macos: [
-        { program: "brew", args: ["install", "node"], label: "Homebrew" },
+        { program: "brew", args: ["install", "node@20"], label: "Homebrew" },
       ],
       linux: [
         { program: "sudo", args: ["apt", "install", "-y", "nodejs"], label: "apt" },
+        { program: "sudo", args: ["dnf", "install", "-y", "nodejs"], label: "dnf" },
+        { program: "sudo", args: ["pacman", "-S", "--noconfirm", "nodejs"], label: "pacman" },
       ],
     },
+    variants: [
+      {
+        id: "18",
+        label: "18 LTS",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "OpenJS.NodeJS", "-v", "18"], label: "winget" },
+            { program: "choco", args: ["install", "nodejs", "--version=18", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "node@18"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "nodejs"], label: "apt" },
+          ],
+        },
+      },
+      {
+        id: "20",
+        label: "20 LTS",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "OpenJS.NodeJS.LTS"], label: "winget" },
+            { program: "choco", args: ["install", "nodejs-lts", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "node@20"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "nodejs"], label: "apt" },
+          ],
+        },
+      },
+      {
+        id: "22",
+        label: "22 LTS",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "OpenJS.NodeJS", "-v", "22"], label: "winget" },
+            { program: "choco", args: ["install", "nodejs", "--version=22", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "node@22"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "nodejs"], label: "apt" },
+          ],
+        },
+      },
+    ],
   },
   {
     id: "rust",
@@ -61,12 +206,15 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Rustlang.Rustup"], label: "winget" },
+        { program: "choco", args: ["install", "rustup.install", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "sh", args: ["-c", "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y"], label: "rustup" },
+        { program: "brew", args: ["install", "rustup"], label: "Homebrew" },
       ],
       linux: [
         { program: "sh", args: ["-c", "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y"], label: "rustup" },
+        { program: "sudo", args: ["pacman", "-S", "--noconfirm", "rustup"], label: "pacman" },
       ],
     },
   },
@@ -79,17 +227,71 @@ export const dependencies: Dependency[] = [
     website: "https://go.dev",
     detect: { program: "go", args: ["version"] },
     versionParse: semverParse,
+    defaultVariant: "1.22",
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "GoLang.Go"], label: "winget" },
+        { program: "choco", args: ["install", "golang", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "go"], label: "Homebrew" },
       ],
       linux: [
         { program: "sudo", args: ["apt", "install", "-y", "golang-go"], label: "apt" },
+        { program: "sudo", args: ["dnf", "install", "-y", "golang"], label: "dnf" },
+        { program: "sudo", args: ["pacman", "-S", "--noconfirm", "go"], label: "pacman" },
       ],
     },
+    variants: [
+      {
+        id: "1.21",
+        label: "1.21",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "GoLang.Go", "-v", "1.21"], label: "winget" },
+            { program: "choco", args: ["install", "golang", "--version=1.21", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "go@1.21"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "golang-go"], label: "apt" },
+          ],
+        },
+      },
+      {
+        id: "1.22",
+        label: "1.22",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "GoLang.Go", "-v", "1.22"], label: "winget" },
+            { program: "choco", args: ["install", "golang", "--version=1.22", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "go@1.22"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "golang-go"], label: "apt" },
+          ],
+        },
+      },
+      {
+        id: "1.23",
+        label: "1.23",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "GoLang.Go", "-v", "1.23"], label: "winget" },
+            { program: "choco", args: ["install", "golang", "--version=1.23", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "go@1.23"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "golang-go"], label: "apt" },
+          ],
+        },
+      },
+    ],
   },
   {
     id: "php",
@@ -100,17 +302,57 @@ export const dependencies: Dependency[] = [
     website: "https://php.net",
     detect: { program: "php", args: ["--version"] },
     versionParse: semverParse,
+    defaultVariant: "8.3",
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "PHP.PHP"], label: "winget" },
+        { program: "choco", args: ["install", "php", "-y"], label: "Chocolatey" },
       ],
       macos: [
-        { program: "brew", args: ["install", "php"], label: "Homebrew" },
+        { program: "brew", args: ["install", "php@8.3"], label: "Homebrew" },
       ],
       linux: [
-        { program: "sudo", args: ["apt", "install", "-y", "php"], label: "apt" },
+        { program: "sudo", args: ["apt", "install", "-y", "php8.3"], label: "apt" },
+        { program: "sudo", args: ["dnf", "install", "-y", "php"], label: "dnf" },
+        { program: "sudo", args: ["pacman", "-S", "--noconfirm", "php"], label: "pacman" },
       ],
     },
+    variants: [
+      {
+        id: "8.2",
+        label: "8.2",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "PHP.PHP.8.2"], label: "winget" },
+            { program: "choco", args: ["install", "php", "--version=8.2", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "php@8.2"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "php8.2"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "php"], label: "dnf" },
+          ],
+        },
+      },
+      {
+        id: "8.3",
+        label: "8.3",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "PHP.PHP.8.3"], label: "winget" },
+            { program: "choco", args: ["install", "php", "--version=8.3", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "php@8.3"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "php8.3"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "php"], label: "dnf" },
+          ],
+        },
+      },
+    ],
   },
   {
     id: "java",
@@ -121,17 +363,59 @@ export const dependencies: Dependency[] = [
     website: "https://adoptium.net",
     detect: { program: "java", args: ["--version"] },
     versionParse: semverParse,
+    defaultVariant: "21",
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "EclipseAdoptium.Temurin.21.JDK"], label: "winget" },
+        { program: "choco", args: ["install", "temurin21", "-y"], label: "Chocolatey" },
       ],
       macos: [
-        { program: "brew", args: ["install", "temurin"], label: "Homebrew" },
+        { program: "brew", args: ["install", "temurin@21"], label: "Homebrew" },
       ],
       linux: [
         { program: "sudo", args: ["apt", "install", "-y", "openjdk-21-jdk"], label: "apt" },
+        { program: "sudo", args: ["dnf", "install", "-y", "java-21-openjdk-devel"], label: "dnf" },
+        { program: "sudo", args: ["pacman", "-S", "--noconfirm", "jdk21-openjdk"], label: "pacman" },
       ],
     },
+    variants: [
+      {
+        id: "17",
+        label: "17 LTS",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "EclipseAdoptium.Temurin.17.JDK"], label: "winget" },
+            { program: "choco", args: ["install", "temurin17", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "temurin@17"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "openjdk-17-jdk"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "java-17-openjdk-devel"], label: "dnf" },
+            { program: "sudo", args: ["pacman", "-S", "--noconfirm", "jdk17-openjdk"], label: "pacman" },
+          ],
+        },
+      },
+      {
+        id: "21",
+        label: "21 LTS",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "EclipseAdoptium.Temurin.21.JDK"], label: "winget" },
+            { program: "choco", args: ["install", "temurin21", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "temurin@21"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "openjdk-21-jdk"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "java-21-openjdk-devel"], label: "dnf" },
+            { program: "sudo", args: ["pacman", "-S", "--noconfirm", "jdk21-openjdk"], label: "pacman" },
+          ],
+        },
+      },
+    ],
   },
 
   // ─── Package Managers ─────────────────────────────────
@@ -168,6 +452,7 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "pnpm.pnpm"], label: "winget" },
+        { program: "choco", args: ["install", "pnpm", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "pnpm"], label: "Homebrew" },
@@ -231,6 +516,7 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "astral-sh.uv"], label: "winget" },
+        { program: "choco", args: ["install", "uv", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "uv"], label: "Homebrew" },
@@ -252,6 +538,7 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Anaconda.Miniconda3"], label: "winget" },
+        { program: "choco", args: ["install", "miniconda3", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "--cask", "miniconda"], label: "Homebrew" },
@@ -273,6 +560,7 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Composer.Composer"], label: "winget" },
+        { program: "choco", args: ["install", "composer", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "composer"], label: "Homebrew" },
@@ -317,14 +605,44 @@ export const dependencies: Dependency[] = [
       const m = o.match(/release (\d+\.\d+)/);
       return m ? m[1] : null;
     },
+    defaultVariant: "12.6",
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Nvidia.CUDA"], label: "winget" },
+        { program: "choco", args: ["install", "cuda", "-y"], label: "Chocolatey" },
       ],
       linux: [
         { program: "sudo", args: ["apt", "install", "-y", "nvidia-cuda-toolkit"], label: "apt" },
       ],
     },
+    variants: [
+      {
+        id: "12.4",
+        label: "12.4",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "Nvidia.CUDA", "-v", "12.4"], label: "winget" },
+            { program: "choco", args: ["install", "cuda", "--version=12.4", "-y"], label: "Chocolatey" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "nvidia-cuda-toolkit"], label: "apt" },
+          ],
+        },
+      },
+      {
+        id: "12.6",
+        label: "12.6",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "Nvidia.CUDA", "-v", "12.6"], label: "winget" },
+            { program: "choco", args: ["install", "cuda", "--version=12.6", "-y"], label: "Chocolatey" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "nvidia-cuda-toolkit"], label: "apt" },
+          ],
+        },
+      },
+    ],
   },
   {
     id: "nvidia-driver",
@@ -341,6 +659,7 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Nvidia.GeForceExperience"], label: "winget (GeForce Experience)" },
+        { program: "choco", args: ["install", "geforce-experience", "-y"], label: "Chocolatey" },
       ],
       linux: [
         { program: "sudo", args: ["apt", "install", "-y", "nvidia-driver-535"], label: "apt" },
@@ -361,12 +680,15 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Git.Git"], label: "winget" },
+        { program: "choco", args: ["install", "git", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "git"], label: "Homebrew" },
       ],
       linux: [
         { program: "sudo", args: ["apt", "install", "-y", "git"], label: "apt" },
+        { program: "sudo", args: ["dnf", "install", "-y", "git"], label: "dnf" },
+        { program: "sudo", args: ["pacman", "-S", "--noconfirm", "git"], label: "pacman" },
       ],
     },
   },
@@ -382,12 +704,15 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Docker.DockerDesktop"], label: "winget" },
+        { program: "choco", args: ["install", "docker-desktop", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "--cask", "docker"], label: "Homebrew" },
       ],
       linux: [
         { program: "sudo", args: ["apt", "install", "-y", "docker.io"], label: "apt" },
+        { program: "sudo", args: ["dnf", "install", "-y", "docker"], label: "dnf" },
+        { program: "sudo", args: ["pacman", "-S", "--noconfirm", "docker"], label: "pacman" },
       ],
     },
   },
@@ -403,12 +728,15 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Kitware.CMake"], label: "winget" },
+        { program: "choco", args: ["install", "cmake", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "cmake"], label: "Homebrew" },
       ],
       linux: [
         { program: "sudo", args: ["apt", "install", "-y", "cmake"], label: "apt" },
+        { program: "sudo", args: ["dnf", "install", "-y", "cmake"], label: "dnf" },
+        { program: "sudo", args: ["pacman", "-S", "--noconfirm", "cmake"], label: "pacman" },
       ],
     },
   },
@@ -424,6 +752,7 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Microsoft.VisualStudioCode"], label: "winget" },
+        { program: "choco", args: ["install", "vscode", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "--cask", "visual-studio-code"], label: "Homebrew" },
@@ -444,17 +773,73 @@ export const dependencies: Dependency[] = [
     website: "https://dotnet.microsoft.com",
     detect: { program: "dotnet", args: ["--version"] },
     versionParse: semverParse,
+    defaultVariant: "8",
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "Microsoft.DotNet.SDK.8"], label: "winget" },
+        { program: "choco", args: ["install", "dotnet-sdk", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "--cask", "dotnet-sdk"], label: "Homebrew" },
       ],
       linux: [
         { program: "sudo", args: ["apt", "install", "-y", "dotnet-sdk-8.0"], label: "apt" },
+        { program: "sudo", args: ["dnf", "install", "-y", "dotnet-sdk-8.0"], label: "dnf" },
       ],
     },
+    variants: [
+      {
+        id: "6",
+        label: "6 LTS",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "Microsoft.DotNet.SDK.6"], label: "winget" },
+            { program: "choco", args: ["install", "dotnet-6.0-sdk", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "--cask", "dotnet-sdk"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "dotnet-sdk-6.0"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "dotnet-sdk-6.0"], label: "dnf" },
+          ],
+        },
+      },
+      {
+        id: "8",
+        label: "8 LTS",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "Microsoft.DotNet.SDK.8"], label: "winget" },
+            { program: "choco", args: ["install", "dotnet-8.0-sdk", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "--cask", "dotnet-sdk"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "dotnet-sdk-8.0"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "dotnet-sdk-8.0"], label: "dnf" },
+          ],
+        },
+      },
+      {
+        id: "9",
+        label: "9",
+        install: {
+          windows: [
+            { program: "winget", args: ["install", "-e", "--id", "Microsoft.DotNet.SDK.9"], label: "winget" },
+            { program: "choco", args: ["install", "dotnet-9.0-sdk", "-y"], label: "Chocolatey" },
+          ],
+          macos: [
+            { program: "brew", args: ["install", "--cask", "dotnet-sdk"], label: "Homebrew" },
+          ],
+          linux: [
+            { program: "sudo", args: ["apt", "install", "-y", "dotnet-sdk-9.0"], label: "apt" },
+            { program: "sudo", args: ["dnf", "install", "-y", "dotnet-sdk-9.0"], label: "dnf" },
+          ],
+        },
+      },
+    ],
   },
   {
     id: "deno",
@@ -468,6 +853,7 @@ export const dependencies: Dependency[] = [
     install: {
       windows: [
         { program: "winget", args: ["install", "-e", "--id", "DenoLand.Deno"], label: "winget" },
+        { program: "choco", args: ["install", "deno", "-y"], label: "Chocolatey" },
       ],
       macos: [
         { program: "brew", args: ["install", "deno"], label: "Homebrew" },
